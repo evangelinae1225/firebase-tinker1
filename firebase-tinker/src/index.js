@@ -1,7 +1,8 @@
 
 import { initializeApp } from 'firebase/app'
 import {
-  getFirestore, collection, getDocs
+  getFirestore, collection, getDocs,
+  addDoc, deleteDoc, doc
 } from 'firebase/firestore'
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -38,4 +39,33 @@ getDocs(colRef)
     console.log(books)
   } )
  
+
+// adding documents
+
+const addBookForm = document.querySelector('.add') // stores the add form we made into a constant
+addBookForm.addEventListener('submit', (e) => { // fires function when form is submited
+  e.preventDefault()
+
+  addDoc(colRef, {  // first argument is collection which is stored in the 'colRef' const
+    title: addBookForm.title.value, // second argument we get the inputs from the form and value
+    author: addBookForm.author.value,})
+  .then(() => { // after form is completed, it resets it 
+    addBookForm.reset()
+  })
+})
+
+
+// deleting documents
+
+const deleteBookForm = document.querySelector('.delete') // stores the delete form we made into a constant
+deleteBookForm = document.addEventListener('submit', (e) => { // fires function when form is submited
+  e.preventDefault()
+
+  const docRef = doc(db, 'books', deleteBookForm.id.value) // the function searches the database, collection, and ID
+
+  deleteDoc(docRef)
+   .then(() => { // after form is completed, it resets it 
+    deleteBookForm.reset()
+  })
+})
  

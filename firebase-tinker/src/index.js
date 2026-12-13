@@ -2,7 +2,8 @@
 import { initializeApp } from 'firebase/app'
 import {
   getFirestore, collection, onSnapshot,
-  addDoc, deleteDoc, doc
+  addDoc, deleteDoc, doc,
+  query, where
 } from 'firebase/firestore'
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -27,6 +28,11 @@ const db = getFirestore()
 // collection ref
 
 const colRef = collection(db, 'books')
+
+// queries 
+
+const q = query(colRef, where("author", "==", "muneyuki kaneshiro")) // says search in specific collection & `where` helps sort out info like by a specific author(example: muneyuki kaneshiro)
+
 
 // real time collection data
 onSnapshot(colRef, (snapshot) => { // Runs once first, the runs everytime there is change and send new snapshot

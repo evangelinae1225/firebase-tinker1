@@ -1,7 +1,7 @@
 
 import { initializeApp } from 'firebase/app'
 import {
-  getFirestore, collection, getDocs,
+  getFirestore, collection, onSnapshot,
   addDoc, deleteDoc, doc
 } from 'firebase/firestore'
 
@@ -28,16 +28,14 @@ const db = getFirestore()
 
 const colRef = collection(db, 'books')
 
-// get collection data
-getDocs(colRef)
-  .then((snapshot) => {
-    let books = [] // adds new object to the books array
-    snapshot.docs.forEach((doc) => {
-      books.push({...doc.data(), id: doc.id}) // get data and id
-
-    })
-    console.log(books)
-  } )
+// real time collection data
+onSnapshot(colRef, (snapshot) => { // Runs once first, the runs everytime there is change and send new snapshot
+  let books = [] // adds new object to the books array
+  snapshot.docs.forEach((doc) => { 
+  books.push({...doc.data(), id: doc.id}) // get data and id
+  })
+  console.log(books)
+}) 
  
 
 // adding documents

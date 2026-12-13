@@ -35,7 +35,7 @@ const q = query(colRef, where("author", "==", "muneyuki kaneshiro")) // says sea
 
 
 // real time collection data
-onSnapshot(colRef, (snapshot) => { // Runs once first, the runs everytime there is change and send new snapshot
+onSnapshot(q, (snapshot) => { // Runs once first, the runs everytime there is change and send new snapshot
   let books = [] // adds new object to the books array
   snapshot.docs.forEach((doc) => { 
   books.push({...doc.data(), id: doc.id}) // get data and id
